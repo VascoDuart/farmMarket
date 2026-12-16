@@ -127,8 +127,8 @@ Atualizações que têm de andar juntas (por exemplo, o `init` e o `analyze` do 
 | | Local | Staging | Produção |
 |---|---|---|---|
 | Branch | o teu | `dev` | `main` |
-| Frontend | Vite em `localhost:5173` | Vercel (`farmmarket-staging.vercel.app`) | Vercel, projeto `farmmarket` (`farmmarket.vercel.app`), só a `main` |
-| API | `docker compose` | Render (`farmmarket-api-staging`) | Render (`farmmarket-api`, Frankfurt) |
+| Frontend | Vite em `localhost:5173` | Vercel (`farmmarket-staging.vercel.app`) | Vercel, projeto `farmmarket-app` (`farmmarket-app.vercel.app`), só a `main` |
+| API | `docker compose` | Render (`farmmarket-api-staging`) | Render (`farmmarket-app-api`, Frankfurt) |
 | Base de dados | PostgreSQL no `docker compose` | Neon, branch `staging` | Neon, branch `main` |
 | Deploy | à mão | `deploy-staging.yml` em cada merge na `dev` | `deploy.yml` em cada push na `main` (release) |
 | Backup | — | — (a Neon guarda o histórico recente) | `backup.yml`, semanal, cifrado, 30 dias |

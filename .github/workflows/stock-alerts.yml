@@ -55,6 +55,6 @@ jobs:
           persist-credentials: false
       - name: Request today's alert
         env:
-          API_URL: https://farmmarket-api.onrender.com
+          API_URL: https://farmmarket-app-api.onrender.com
           JOBS_TOKEN: ${{ secrets.PROD_JOBS_TOKEN }}
         run: bash scripts/stock-alerts.sh
