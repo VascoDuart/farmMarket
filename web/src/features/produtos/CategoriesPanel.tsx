@@ -41,7 +41,7 @@ export function CategoriesPanel({ categories, onCreate, onRename, onDelete }: Pr
   return (
     <section className="categories" aria-labelledby="categorias-titulo">
       <h2 id="categorias-titulo" className="section-title">
-        Categorias
+        Lista de categorias
       </h2>
       {error && <Alert>{error}</Alert>}
       <ul className="categories__list">

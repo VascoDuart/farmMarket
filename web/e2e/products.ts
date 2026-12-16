@@ -15,20 +15,30 @@ export function productRow(page: Page, name: string) {
 }
 
 /**
+ * Makes sure the test category exists (in the categories page), then opens the
+ * products page, where the manager stays logged in.
+ */
+export async function ensureCategory(page: Page, name: string) {
+  await login(page, 'gestor', '/app/categorias')
+  // The panel only shows once the categories are loaded.
+  await expect(page.getByRole('heading', { name: 'Lista de categorias' })).toBeVisible()
+
+  if ((await page.locator('.categories__name', { hasText: name }).count()) === 0) {
+    await page.getByLabel('Nova categoria').fill(name)
+    await page.getByRole('button', { name: 'Adicionar' }).click()
+    await expect(page.locator('.categories__name', { hasText: name })).toBeVisible()
+  }
+  await page.goto('/app/produtos')
+}
+
+/**
  * Makes sure the test category and product exist (in kg, internal only, never
  * in the public catalogue) and leaves the product open for editing. The tests
  * also run against staging, where products are kept: it creates them the first
  * time and only reuses them afterwards. Returns the product's row in the list.
  */
 export async function ensureProduct(page: Page, category: string, name: string) {
-  await login(page, 'gestor', '/app/produtos')
-  await expect(page.getByRole('heading', { name: 'Categorias' })).toBeVisible()
-
-  if ((await page.locator('.categories__name', { hasText: category }).count()) === 0) {
-    await page.getByLabel('Nova categoria').fill(category)
-    await page.getByRole('button', { name: 'Adicionar' }).click()
-    await expect(page.locator('.categories__name', { hasText: category })).toBeVisible()
-  }
+  await ensureCategory(page, category)
 
   // Waits for the product list (or the empty message) before deciding whether
   // the product exists.

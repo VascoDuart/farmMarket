@@ -1,18 +1,23 @@
-import type { ReactNode } from 'react'
+import { type ReactNode, useState } from 'react'
 import { Navigate, NavLink, Outlet, useLocation, useMatches, useNavigate } from 'react-router'
 
 import { signOut, useSession } from '../../features/auth/session'
 import { ThemeToggle } from '../../shared/theme/ThemeToggle'
 import {
   IconAuditoria,
+  IconCategorias,
+  IconChevron,
+  IconList,
   IconPainel,
   IconProdutos,
   IconRelatorios,
+  IconSignOut,
   IconStock,
   IconUtilizadores,
   IconVenda,
   IconVendas,
 } from '../../shared/ui/icons'
+import { ProductArt } from '../../shared/ui/ProductArt'
 import { backofficeNav, type Role, roleLabel, type RouteHandle } from '../routes'
 import { useDocumentTitle, usePageTitle } from '../useDocumentTitle'
 
@@ -25,6 +30,53 @@ const icons: Record<string, ReactNode> = {
   '/app/relatorios': <IconRelatorios />,
   '/app/utilizadores': <IconUtilizadores />,
   '/app/auditoria': <IconAuditoria />,
+}
+
+/** "Produtos" opens and closes, with the list and the categories inside. */
+const PRODUCTS = '/app/produtos'
+const productPages = [
+  { to: PRODUCTS, title: 'Lista', icon: <IconList /> },
+  { to: '/app/categorias', title: 'Categorias', icon: <IconCategorias /> },
+]
+
+function MenuLink({ to, title, icon }: { to: string; title: string; icon: ReactNode }) {
+  return (
+    <NavLink to={to} className="sidebar__link" title={title}>
+      {icon}
+      <span className="sidebar__label">{title}</span>
+    </NavLink>
+  )
+}
+
+function ProductsMenu() {
+  const { pathname } = useLocation()
+  const within = productPages.some((p) => pathname === p.to || pathname.startsWith(`${p.to}/`))
+  // Open by itself on its own pages, until the person chooses otherwise.
+  const [chosen, setChosen] = useState<boolean | null>(null)
+  const open = chosen ?? within
+  return (
+    <>
+      <button
+        type="button"
+        className={`sidebar__link${within && !open ? ' sidebar__link--within' : ''}`}
+        aria-expanded={open}
+        aria-controls="menu-produtos"
+        title="Produtos"
+        onClick={() => setChosen(!open)}
+      >
+        {icons[PRODUCTS]}
+        <span className="sidebar__label">Produtos</span>
+        <IconChevron className="sidebar__chevron" />
+      </button>
+      <ul id="menu-produtos" className="sidebar__sub" hidden={!open}>
+        {productPages.map((p) => (
+          <li key={p.to}>
+            <MenuLink {...p} />
+          </li>
+        ))}
+      </ul>
+    </>
+  )
 }
 
 /** Papéis da rota mais específica que os declara. */
@@ -69,17 +121,18 @@ export function BackofficeLayout() {
   return (
     <div className="backoffice">
       <nav aria-label="Backoffice" className="sidebar">
-        <span className="brand brand--on-green">
-          <span className="brand__mark" aria-hidden="true" />
-          Farm Market
+        <span className="brand">
+          <ProductArt name="cabaz" size={32} />
+          <span className="brand__name">Farm Market</span>
         </span>
         <ul className="sidebar__list">
           {nav.map((item) => (
             <li key={item.to}>
-              <NavLink to={item.to} className="sidebar__link">
-                {icons[item.to]}
-                {item.title}
-              </NavLink>
+              {item.to === PRODUCTS ? (
+                <ProductsMenu />
+              ) : (
+                <MenuLink to={item.to} title={item.title} icon={icons[item.to]} />
+              )}
             </li>
           ))}
         </ul>
@@ -88,32 +141,28 @@ export function BackofficeLayout() {
             <span className="sidebar__user-name">{user.name}</span>
             <span className="sidebar__user-role">{roleLabel[user.role]}</span>
           </p>
-          <ThemeToggle tone="side" />
           <button
             type="button"
-            className="sidebar__signout"
+            className="sidebar__link"
+            title="Terminar sessão"
             onClick={() => {
               void signOut().then(() => navigate('/entrar', { replace: true }))
             }}
           >
-            Terminar sessão
+            <IconSignOut />
+            <span className="sidebar__label">Terminar sessão</span>
           </button>
         </div>
       </nav>
       <main className="backoffice__main">
-        {allowed ? (
-          <>
-            {title && <h1 className="page-title">{title}</h1>}
-            <Outlet />
-          </>
-        ) : (
-          <section aria-labelledby="sem-permissao">
-            <h1 id="sem-permissao" className="page-title">
-              Sem permissão
-            </h1>
-            <p>Esta página é só para o gestor. Se precisas dela, fala com o gestor da loja.</p>
-          </section>
-        )}
+        <div className="awning" aria-hidden="true" />
+        <div className="backoffice__top">
+          {allowed ? title && <h1 className="page-title">{title}</h1> : <h1 className="page-title">Sem permissão</h1>}
+          <ThemeToggle />
+        </div>
+        <div className="backoffice__body">
+          {allowed ? <Outlet /> : <p>Esta página é só para o gestor. Se precisas dela, fala com o gestor da loja.</p>}
+        </div>
       </main>
     </div>
   )

@@ -96,3 +96,52 @@ export const IconLeaf = () => (
     <path d="M5 19l7-7" />
   </Icon>
 )
+
+export const IconEye = () => (
+  <Icon>
+    <path d="M2 12c3-5 6-7 10-7s7 2 10 7c-3 5-6 7-10 7s-7-2-10-7z" />
+    <circle cx="12" cy="12" r="3" />
+  </Icon>
+)
+
+export const IconEyeOff = () => (
+  <Icon>
+    <path d="M3 3l18 18M7 7c-2 1-4 3-5 5 3 5 6 7 10 7 2 0 3.5-.5 5-1M10 5c5-1 9 2 12 7l-2 3M10 10a3 3 0 0 0 4 4" />
+  </Icon>
+)
+
+export const IconTrash = () => (
+  <Icon>
+    <path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6" />
+  </Icon>
+)
+
+export const IconClose = () => (
+  <Icon>
+    <path d="M6 6l12 12M18 6L6 18" />
+  </Icon>
+)
+
+export const IconSignOut = () => (
+  <Icon>
+    <path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9" />
+  </Icon>
+)
+
+export const IconChevron = ({ className }: { className?: string }) => (
+  <Icon {...(className ? { className } : {})}>
+    <path d="M6 9l6 6 6-6" />
+  </Icon>
+)
+
+export const IconList = () => (
+  <Icon>
+    <path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" />
+  </Icon>
+)
+
+export const IconCategorias = () => (
+  <Icon>
+    <path d="M3 6h6l2 3h10v10H3z" />
+  </Icon>
+)

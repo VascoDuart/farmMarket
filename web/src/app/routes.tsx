@@ -50,6 +50,7 @@ export const routes: RouteObject[] = [
         lazy: page(() => import('../features/auth/EntrarPage')),
         handle: { title: 'Entrar' } satisfies RouteHandle,
       },
+      { path: '*', element: <NotFoundPage />, handle: { title: 'Página não encontrada' } satisfies RouteHandle },
     ],
   },
   {
@@ -89,6 +90,12 @@ export const routes: RouteObject[] = [
         handle: { title: 'Produtos', roles: soGestor, nav: true } satisfies RouteHandle,
       },
       {
+        // In the menu under "Produtos" (BackofficeLayout).
+        path: 'categorias',
+        lazy: page(() => import('../features/produtos/CategoriasPage')),
+        handle: { title: 'Categorias', roles: soGestor } satisfies RouteHandle,
+      },
+      {
         path: 'relatorios',
         lazy: page(() => import('../features/relatorios/RelatoriosPage')),
         handle: { title: 'Relatórios', roles: soGestor, nav: true } satisfies RouteHandle,
@@ -105,7 +112,6 @@ export const routes: RouteObject[] = [
       },
     ],
   },
-  { path: '*', element: <NotFoundPage />, handle: { title: 'Página não encontrada' } satisfies RouteHandle },
 ]
 
 /** Entradas do menu do backoffice, pela ordem das rotas. */

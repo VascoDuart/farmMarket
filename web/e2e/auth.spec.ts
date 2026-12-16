@@ -16,7 +16,7 @@ test('credenciais erradas mostram a mensagem genérica', async ({ page }, testIn
   // bloqueio da conta, e as contas reais dos testes nunca devem ficar bloqueadas.
   await page.goto('/entrar')
   await page.getByLabel('E-mail').fill(`nao-existe-${testInfo.project.name}@loja.test`)
-  await page.getByLabel('Palavra-passe').fill('palavra-passe-errada')
+  await page.getByLabel('Palavra-passe', { exact: true }).fill('palavra-passe-errada')
   await page.getByRole('button', { name: 'Entrar' }).click()
   await expect(page.getByRole('alert')).toHaveText('E-mail ou palavra-passe incorretos.')
   await expect(page).toHaveURL(/\/entrar$/)

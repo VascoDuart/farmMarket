@@ -25,7 +25,7 @@ export type Account = keyof typeof accounts
 export async function login(page: Page, who: Account, next = '/app/painel') {
   await page.goto(`/entrar?next=${encodeURIComponent(next)}`)
   await page.getByLabel('E-mail').fill(accounts[who].email)
-  await page.getByLabel('Palavra-passe').fill(accounts[who].password)
+  await page.getByLabel('Palavra-passe', { exact: true }).fill(accounts[who].password)
   await page.getByRole('button', { name: 'Entrar' }).click()
   await expect(page).toHaveURL((url) => url.pathname === next)
 }

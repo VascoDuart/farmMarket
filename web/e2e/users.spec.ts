@@ -26,7 +26,7 @@ test('desativar uma conta termina a sessão aberta dela', async ({ browser, page
     await page.getByLabel('E-mail').fill(email)
     await page.getByLabel('Nome').fill(`Temporário ${testInfo.project.name}`)
     await page.getByRole('radio', { name: 'Funcionário' }).check()
-    await page.getByLabel('Palavra-passe').fill(password)
+    await page.getByLabel('Palavra-passe', { exact: true }).fill(password)
     await page.getByRole('button', { name: 'Criar utilizador' }).click()
   } else {
     await row.getByRole('button', { name: /^Editar / }).click()
@@ -53,7 +53,7 @@ test('desativar uma conta termina a sessão aberta dela', async ({ browser, page
   await otherPage.reload()
   await expect(otherPage).toHaveURL(/\/entrar/)
   await otherPage.getByLabel('E-mail').fill(email)
-  await otherPage.getByLabel('Palavra-passe').fill(password)
+  await otherPage.getByLabel('Palavra-passe', { exact: true }).fill(password)
   await otherPage.getByRole('button', { name: 'Entrar' }).click()
   await expect(otherPage.getByRole('alert')).toHaveText('E-mail ou palavra-passe incorretos.')
   await other.close()
@@ -62,7 +62,7 @@ test('desativar uma conta termina a sessão aberta dela', async ({ browser, page
 async function loginAs(page: Page, email: string, password: string) {
   await page.goto('/entrar')
   await page.getByLabel('E-mail').fill(email)
-  await page.getByLabel('Palavra-passe').fill(password)
+  await page.getByLabel('Palavra-passe', { exact: true }).fill(password)
   await page.getByRole('button', { name: 'Entrar' }).click()
   await expect(page).toHaveURL(/\/app\/painel$/)
 }

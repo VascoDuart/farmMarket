@@ -1,3 +1,4 @@
+import '@fontsource-variable/baloo-2'
 import '@fontsource-variable/plus-jakarta-sans'
 import './shared/styles/tokens.css'
 import './app/layouts.css'

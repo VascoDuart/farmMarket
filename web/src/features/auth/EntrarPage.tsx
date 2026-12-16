@@ -2,6 +2,7 @@ import { type FormEvent, useState } from 'react'
 import { Navigate, useLocation, useSearchParams } from 'react-router'
 
 import { ApiError, errorMessage } from '../../api/http'
+import { PasswordField } from '../../shared/ui/PasswordField'
 import { Alert, Button, TextField } from '../../shared/ui/ui'
 import './EntrarPage.css'
 import { safeNext } from './redirect'
@@ -53,14 +54,7 @@ export default function EntrarPage() {
 
       <form className="entrar__form" onSubmit={(e) => void onSubmit(e)}>
         <TextField label="E-mail" name="email" type="email" autoComplete="username" required maxLength={254} />
-        <TextField
-          label="Palavra-passe"
-          name="password"
-          type="password"
-          autoComplete="current-password"
-          required
-          maxLength={128}
-        />
+        <PasswordField label="Palavra-passe" name="password" autoComplete="current-password" required maxLength={128} />
         <Button type="submit" size="lg" disabled={pending}>
           {pending ? 'A entrar…' : 'Entrar'}
         </Button>

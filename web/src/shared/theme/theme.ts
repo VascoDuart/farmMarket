@@ -1,5 +1,5 @@
 /**
- * Tema da interface (ADR-0013).
+ * Tema da interface (ADR-0018).
  *
  * Por omissão segue o sistema (prefers-color-scheme). Se a pessoa escolher
  * à mão, a escolha fica no atributo data-theme do <html> e é lembrada neste

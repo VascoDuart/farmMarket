@@ -37,6 +37,32 @@ test('um endereço desconhecido mostra a página 404', { tag: '@prod' }, async (
   await expect(page.getByRole('heading', { name: 'Página não encontrada' })).toBeVisible()
 })
 
+test('a 390 px nenhuma página desliza para o lado', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  const expectNoSideScroll = async () => {
+    await page.waitForLoadState('networkidle')
+    expect(await page.evaluate<number>('document.documentElement.scrollWidth')).toBeLessThanOrEqual(390)
+  }
+  await page.goto('/')
+  await expectNoSideScroll()
+  await login(page, 'gestor', '/app/painel')
+  for (const name of [
+    'painel',
+    'venda',
+    'vendas',
+    'stock',
+    'produtos',
+    'categorias',
+    'relatorios',
+    'utilizadores',
+    'auditoria',
+  ]) {
+    await page.goto(`/app/${name}`)
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expectNoSideScroll()
+  }
+})
+
 async function expectNoAxeViolations(page: Page) {
   await page.waitForLoadState('networkidle')
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
@@ -55,7 +81,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       })
     }
 
-    for (const path of ['/app/painel', '/app/utilizadores', '/app/produtos']) {
+    for (const path of ['/app/painel', '/app/utilizadores', '/app/produtos', '/app/categorias']) {
       test(`${path} não tem problemas de acessibilidade WCAG 2.1 AA`, async ({ page }) => {
         await login(page, 'gestor', path)
         await expectNoAxeViolations(page)

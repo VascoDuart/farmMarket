@@ -17,10 +17,6 @@
   background: var(--color-surface);
 }
 
-.venda__summary {
-  max-width: 40rem;
-}
-
 .venda__title {
   margin: 0;
   font-size: var(--text-lg);
@@ -61,7 +57,7 @@
 }
 
 .venda__product:hover:not(:disabled) {
-  border-color: var(--color-green);
+  border-color: var(--color-action);
 }
 
 .venda__product:focus-visible {
@@ -80,7 +76,7 @@
 
 .venda__add {
   margin-left: auto;
-  color: var(--color-green-text);
+  color: var(--color-action-text);
   font-weight: 700;
 }
 
@@ -98,12 +94,14 @@
 }
 
 .venda__line-total {
+  font-family: var(--font-head);
   min-width: 5rem;
   font-weight: 700;
   text-align: right;
 }
 
 .venda__total {
+  font-family: var(--font-head);
   margin: 0;
   display: flex;
   justify-content: space-between;

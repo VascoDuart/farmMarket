@@ -7,7 +7,7 @@
   gap: var(--space-2);
   min-height: var(--touch);
   padding: 0 var(--space-5);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   font: inherit;
   font-size: var(--text-md);
   font-weight: 700;
@@ -22,16 +22,16 @@
 
 .btn--primary {
   border: 0;
-  background: var(--color-green);
-  color: var(--color-on-green);
+  background: var(--color-action);
+  color: var(--color-on-action);
 }
 
 .btn--primary:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--color-green) 88%, #000);
+  background: color-mix(in srgb, var(--color-action) 88%, #000);
 }
 
 .btn--secondary {
-  border: 1px solid var(--color-line);
+  border: 1.5px solid var(--color-line);
   background: var(--color-surface);
   color: var(--color-text);
 }
@@ -39,8 +39,15 @@
 .btn--ghost {
   border: 0;
   background: transparent;
-  color: var(--color-green-text);
+  color: var(--color-action-text);
   text-decoration: underline;
+}
+
+/* Destructive: outlined, never filled, so that it does not look like the main action. */
+.btn--danger {
+  border: 1.5px solid currentColor;
+  background: var(--color-surface);
+  color: var(--color-bad-text);
 }
 
 .btn:disabled {
@@ -69,9 +76,9 @@
 }
 
 .chip[aria-pressed='true'] {
-  border-color: var(--color-green);
-  background: var(--color-green);
-  color: var(--color-on-green);
+  border-color: var(--color-selected);
+  background: var(--color-selected);
+  color: var(--color-on-selected);
 }
 
 .pill {
@@ -163,7 +170,7 @@
 .field__input {
   min-height: var(--touch);
   padding: 0 var(--space-3);
-  border: 1px solid var(--color-muted);
+  border: 1.5px solid var(--color-field-line);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
   color: var(--color-text);
@@ -172,7 +179,7 @@
 
 .field__input:focus-visible {
   outline: none;
-  border-color: var(--color-green);
+  border-color: var(--color-focus);
   box-shadow: var(--focus-ring);
 }
 
@@ -231,10 +238,183 @@
   width: 20px;
   height: 20px;
   margin: 0;
-  accent-color: var(--color-green);
+  accent-color: var(--color-action);
 }
 
 .choice__option input:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
+}
+
+/* Password with a "show" button */
+.password {
+  position: relative;
+  display: flex;
+}
+
+.password__input {
+  flex: 1;
+  min-width: 0;
+  padding-right: calc(var(--touch) + var(--space-2));
+}
+
+.password__toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--touch);
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.password__toggle:focus-visible,
+.toast__undo:focus-visible,
+.detail__close:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Confirmation dialog */
+.dialog {
+  width: min(28rem, calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
+  overflow: auto;
+  padding: var(--space-6);
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.dialog::backdrop {
+  background: rgb(28 13 5 / 0.66);
+}
+
+.dialog__title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-lg);
+}
+
+.dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+/* Notice with "Anular" */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-5);
+  z-index: 9;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-5);
+  border: 1.5px solid var(--color-side-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-toast);
+  color: var(--color-toast-text);
+  font-weight: 600;
+}
+
+.toast__undo {
+  min-height: var(--touch);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-toast-action);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Grid and detail */
+.master {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.master--open {
+  grid-template-columns: 18rem minmax(0, 1fr);
+}
+
+.detail {
+  overflow: clip;
+  border: 1.5px solid var(--color-line);
+  border-radius: 1.125rem;
+  background: var(--color-surface);
+}
+
+.detail__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-highlight);
+}
+
+.detail__title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.detail__close {
+  flex: none;
+  width: var(--touch);
+  height: var(--touch);
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.detail__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+}
+
+/* "Guardar" and "Cancelar" stay in view while the detail is longer than the screen. */
+.detail__footer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  border-top: 1.5px solid var(--color-line);
+  background: var(--color-surface);
+}
+
+@media (max-width: 53.74rem) {
+  .master--open {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .master--open .master__list {
+    display: none;
+  }
 }
