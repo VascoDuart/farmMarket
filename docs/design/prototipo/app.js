@@ -30,7 +30,7 @@
   const art = (g, s = 64) => `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true">${G[g]}</svg>`
   const pic = (p, s = 44) => `<span class="pic" style="background:${p.t}">${p.img ? `<img src="${p.img}" alt="">` : art(p.g, s)}</span>`
 
-  const S = { v: 'painel', me: 'u1', sel: {}, q: {}, fc: '', fs: '', cart: [], pay: '', day: +T0, rep: 30, grp: 'day', dlg: null, d: null, err: {}, dirty: false, eye: {}, menu: true, pp: null, season: false, ccat: '', cartOpen: false, af: { w: '', k: '' }, nu: 0, aopen: null }
+  const S = { v: 'painel', me: 'u1', sel: {}, q: {}, fc: '', fs: '', cart: [], pay: '', day: +T0, rep: 30, rt: '', person: '', more: 8, grp: 'day', dlg: null, d: null, err: {}, dirty: false, eye: {}, menu: true, pp: null, season: false, ccat: '', cartOpen: false, af: { w: '', k: '' }, nu: 0, aopen: null }
   const me = () => USERS.find((u) => u.id === S.me)
   const boss = () => me().r === 'gestor'
   const P = (id) => PR.find((p) => p.id === id)
@@ -147,15 +147,34 @@
     return page('Categorias', `${prodTabs()}${bt('newC', 'Nova categoria', { c: 'p sp', i: 'plus' })}`, md('categorias', '', CATS.map((x) => `<button class="it" data-a="pick" data-id="categorias:${x.id}" aria-current="${x.id === id}"><span class="pic" style="background:${x.t}">${art(x.g, det ? 42 : 84)}</span><span class="tx"><b>${esc(x.n)}</b><span class="mu">${inCat(x.id).length} produtos</span></span></button>`).join(''), det))
   }
 
-  V.relatorios = () => {
-    const from = plus(-S.rep + 1), l = SALES.filter((s) => !s.off && s.at >= from), sum = l.reduce((a, s) => a + total(s), 0), m = new Map(), by = new Map()
-    const key = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); if (S.grp === 'week') d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); if (S.grp === 'month') d.setDate(1); return +d }
+  const repTabs = () => `<div class="chs" role="group" aria-label="Relatório">${chip('rt', '', 'Loja', !S.rt)}${chip('rt', 'team', 'Equipa', S.rt === 'team')}</div>`
+  const repDays = () => `<div class="chs sp">${[[1, 'Hoje'], [7, '7 dias'], [30, '30 dias'], [60, '60 dias']].map(([d, t]) => chip('rep', d, t, S.rep === d)).join('')}</div>`
+  const groupRows = (l) => {
+    const m = new Map(), key = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); if (S.grp === 'week') d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); if (S.grp === 'month') d.setDate(1); return +d }
     for (let i = 0; i < S.rep; i++) m.set(key(plus(-i)), 0)
-    for (const s of l) { m.set(key(s.at), (m.get(key(s.at)) || 0) + total(s)); for (const i of s.it) { const x = by.get(i.id) || { ...i, q: 0, t: 0 }; x.q += i.q; x.t += Math.round(i.p * i.q); by.set(i.id, x) } }
-    const rows = [...m].sort((a, b) => a[0] - b[0]).map(([t, c]) => [S.grp === 'month' ? MES[new Date(t).getMonth()] : dShort(t).replace(/ de |\./g, ' ').trim(), c, S.grp === 'week' ? `Semana de ${dShort(t)}` : S.grp === 'month' ? MES[new Date(t).getMonth()] : dShort(t)])
-    const top = [...by.values()].sort((a, b) => b.t - a.t).slice(0, 10), hb = (n, x, c, mx) => `<div class="hb"><span>${n} <span class="mu sm">${x}</span></span><b>${eur(c)}</b><i style="--w:${((c / mx) * 100).toFixed(1)}%"></i></div>`
-    return page('Relatórios', `<div class="chs sp">${[[1, 'Hoje'], [7, '7 dias'], [30, '30 dias'], [60, '60 dias']].map(([d, t]) => chip('rep', d, t, S.rep === d)).join('')}</div>${bt('csv', 'Exportar CSV')}`, `<section class="hero"><div><p>Total vendido</p><p class="num">${eur(sum)}</p></div><div><p>Vendas</p><p class="num s">${l.length}</p></div><div><p>Valor médio</p><p class="num s">${eur(l.length ? sum / l.length : 0)}</p></div><div><p>IVA incluído</p><p class="num s">${eur(l.reduce((a, s) => a + vatOf(s), 0))}</p></div></section>
-    <div class="two"><section class="card"><div class="row wrap"><h2>Ao longo do tempo</h2><div class="chs sp">${[['day', 'Dia'], ['week', 'Semana'], ['month', 'Mês']].map(([k, t]) => chip('grp', k, t, S.grp === k)).join('')}</div></div>${bars(rows)}<h3 style="margin-top:8px">Pagamento</h3><div class="g2">${Object.entries(PAY).map(([k, n]) => { const x = l.filter((s) => s.pay === k); return hb(n, `${x.length} vendas`, x.reduce((a, s) => a + total(s), 0), sum || 1) }).join('')}</div></section><section class="card"><h2>O que mais vendeu</h2>${top.map((x) => hb(esc(x.n), qt(x.q, x.u), x.t, top[0].t)).join('') || '<p class="empty">Não há vendas neste período.</p>'}</section></div><p class="mu sm">As vendas anuladas não contam.</p>`, false)
+    for (const s of l) m.set(key(s.at), (m.get(key(s.at)) || 0) + total(s))
+    return [...m].sort((a, b) => a[0] - b[0]).map(([t, c]) => [S.grp === 'month' ? MES[new Date(t).getMonth()] : dShort(t).replace(/ de |\./g, ' ').trim(), c, S.grp === 'week' ? `Semana de ${dShort(t)}` : S.grp === 'month' ? MES[new Date(t).getMonth()] : dShort(t)])
+  }
+  const groupChips = () => `<div class="chs sp">${[['day', 'Dia'], ['week', 'Semana'], ['month', 'Mês']].map(([k, t]) => chip('grp', k, t, S.grp === k)).join('')}</div>`
+  const topOf = (l) => { const by = new Map(); for (const s of l) for (const i of s.it) { const x = by.get(i.id) || { ...i, q: 0, t: 0 }; x.q += i.q; x.t += Math.round(i.p * i.q); by.set(i.id, x) } return [...by.values()].sort((a, b) => b.t - a.t) }
+  const hb = (n, x, c, mx) => `<div class="hb"><span>${n} <span class="mu sm">${x}</span></span><b>${eur(c)}</b><i style="--w:${((c / mx) * 100).toFixed(1)}%"></i></div>`
+  const nSales = (n) => `${n} ${n === 1 ? 'venda' : 'vendas'}`
+
+  const teamReport = () => {
+    const every = SALES.filter((s) => s.at >= plus(-S.rep + 1)), sum = (l) => l.reduce((a, s) => a + total(s), 0), all = sum(every.filter((s) => !s.off))
+    const names = [...new Set([...staff().filter((u) => u.on).map((u) => u.n), ...every.map((s) => s.by)])]
+    const rank = names.map((n) => { const l = every.filter((s) => s.by === n && !s.off); return { n, l, t: sum(l) } }).sort((a, b) => b.t - a.t || a.n.localeCompare(b.n, 'pt'))
+    const p = rank.find((x) => x.n === S.person) || rank[0], u = USERS.find((x) => x.n === p.n), hist = every.filter((s) => s.by === p.n).reverse(), top = topOf(p.l).slice(0, 5)
+    return page('Relatórios', `${repTabs()}${repDays()}${bt('csv', 'Exportar CSV')}`, `<div class="team"><section class="card"><h2>Quem vendeu mais</h2>${rank.map((x) => { const r = USERS.find((y) => y.n === x.n); return `<button class="pr" data-a="person" data-id="${esc(x.n)}" aria-pressed="${x === p}">${hb(esc(x.n), `${r ? ROLE[r.r] : 'Conta eliminada'}, ${nSales(x.l.length)}`, x.t, rank[0].t || 1)}</button>` }).join('')}<p class="mu sm">As vendas anuladas não contam.</p></section>
+    <section class="card"><div class="row wrap"><h2>${esc(p.n)}</h2><span class="pill">${u ? ROLE[u.r] : 'Conta eliminada'}</span>${groupChips()}</div><dl class="kv"><div><dt>Vendido</dt><dd class="num">${eur(p.t)}</dd></div><div><dt>Vendas</dt><dd class="num">${p.l.length}</dd></div><div><dt>Valor médio</dt><dd class="num">${eur(p.l.length ? p.t / p.l.length : 0)}</dd></div><div><dt>Parte do total</dt><dd class="num">${all ? Math.round((p.t / all) * 100) : 0} %</dd></div></dl>${bars(groupRows(p.l))}
+    <div class="g2 team2"><div><h3>O que mais vendeu</h3>${top.map((x) => hb(esc(x.n), qt(x.q, x.u), x.t, top[0].t)).join('') || '<p class="empty">Sem vendas neste período.</p>'}</div><div><h3>Histórico de vendas</h3>${hist.slice(0, S.more).map((s) => `<details class="hs"><summary><span><b>${dShort(s.at)}, ${hm(s.at)}</b> <span class="mu sm">n.º ${s.no}</span></span>${s.off ? '<span class="pill ba">Anulada</span>' : ''}<b class="sp">${eur(total(s))}</b></summary>${s.it.map((i) => `<p class="row"><span>${esc(i.n)} <span class="mu sm">${qt(i.q, i.u)}</span></span><span class="sp">${eur(i.p * i.q)}</span></p>`).join('')}<p class="mu sm">Pago por ${PAY[s.pay]}${s.off ? `. Motivo da anulação: ${esc(s.off)}` : ''}</p></details>`).join('') || '<p class="empty">Sem vendas neste período.</p>'}${hist.length > S.more ? bt('more', `Mostrar mais (faltam ${hist.length - S.more})`) : ''}</div></div></section></div>`, false)
+  }
+
+  V.relatorios = () => {
+    if (S.rt) return teamReport()
+    const l = SALES.filter((s) => !s.off && s.at >= plus(-S.rep + 1)), sum = l.reduce((a, s) => a + total(s), 0), rows = groupRows(l), top = topOf(l).slice(0, 10)
+    return page('Relatórios', `${repTabs()}${repDays()}${bt('csv', 'Exportar CSV')}`, `<section class="hero"><div><p>Total vendido</p><p class="num">${eur(sum)}</p></div><div><p>Vendas</p><p class="num s">${l.length}</p></div><div><p>Valor médio</p><p class="num s">${eur(l.length ? sum / l.length : 0)}</p></div><div><p>IVA incluído</p><p class="num s">${eur(l.reduce((a, s) => a + vatOf(s), 0))}</p></div></section>
+    <div class="two"><section class="card"><div class="row wrap"><h2>Ao longo do tempo</h2>${groupChips()}</div>${bars(rows)}<h3 style="margin-top:8px">Pagamento</h3><div class="g2">${Object.entries(PAY).map(([k, n]) => { const x = l.filter((s) => s.pay === k); return hb(n, `${x.length} vendas`, x.reduce((a, s) => a + total(s), 0), sum || 1) }).join('')}</div></section><section class="card"><h2>O que mais vendeu</h2>${top.map((x) => hb(esc(x.n), qt(x.q, x.u), x.t, top[0].t)).join('') || '<p class="empty">Não há vendas neste período.</p>'}</section></div><p class="mu sm">As vendas anuladas não contam.</p>`, false)
   }
 
   V.utilizadores = () => {
@@ -248,7 +267,7 @@
     menu() { if (matchMedia('(max-width:1040px)').matches) return go('produtos'); S.menu = !S.menu },
     signout() { go('entrar'); toast('Sessão terminada.') }, asStaff() { S.me = 'u2'; go('painel'); toast('Entraste como João Pinto, funcionário.') },
     undo() { S.undo?.(); $('#toast').innerHTML = '' }, close() { S.sel = {}; S.d = null; S.err = {}; S.dirty = false; S.aopen = null }, dclose: shut,
-    pick(x) { const [v, id] = x.split(':'); open(v, id) }, fc(x) { S.fc = x; S.fresh = true }, fs(x) { S.fs = x; S.fresh = true }, rep(x) { S.rep = Number(x); if (S.rep < 30 && S.grp === 'month') S.grp = 'day' }, grp(x) { S.grp = x }, pay(x) { S.pay = x; S.err = {} },
+    pick(x) { const [v, id] = x.split(':'); open(v, id) }, fc(x) { S.fc = x; S.fresh = true }, fs(x) { S.fs = x; S.fresh = true }, rep(x) { S.rep = Number(x); S.more = 8; if (S.rep < 30 && S.grp === 'month') S.grp = 'day' }, grp(x) { S.grp = x }, rt(x) { S.rt = x; S.more = 8 }, person(x) { S.person = x; S.more = 8 }, more() { S.more += 8 }, pay(x) { S.pay = x; S.err = {} },
     day(x) { const d = new Date(S.day); d.setDate(d.getDate() + Number(x)); if (+d <= +T0) { S.day = +d; S.sel = {} } else toast('Hoje é o último dia.') },
     audit(x) { S.aopen = Number(x) }, csv() { toast('Na app, o ficheiro CSV é descarregado aqui.') },
     add(id) { const p = P(id); if (!sellable(p)) return toast(`${p.n} está esgotado.`); const l = S.cart.find((x) => x.id === id); if (isDec(p.u)) dialog('qty', { id, val: l ? dec(l.q) : '1', fresh: true }); else addQty(id, l ? l.q + 1 : 1) },
