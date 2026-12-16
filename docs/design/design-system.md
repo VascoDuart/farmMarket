@@ -81,7 +81,7 @@ Nos relatórios (`features/relatorios`), sem bibliotecas: barras em CSS com os t
 
 ## Layouts
 
-- **Toldo** às riscas no topo das páginas, decorativo.
+- **Toldo** às riscas, decorativo. Na zona da equipa fica no topo da página; na zona pública fica por baixo do cabeçalho, encostado ao conteúdo, como teto da banca. Nunca por cima do cabeçalho.
 - **Botão do tema** no canto superior direito de todas as páginas. Nunca é um item do menu.
 - **Equipa:** barra lateral castanha, fixa, com a altura do ecrã; no fundo, o nome e o papel de quem tem sessão e "Terminar sessão". "Produtos" abre e fecha, com "Lista" e "Categorias". O menu só mostra as páginas do papel.
   - Abaixo de 1040 px: só ícones, com nome acessível.

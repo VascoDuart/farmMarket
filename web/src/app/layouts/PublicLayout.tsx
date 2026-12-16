@@ -4,12 +4,14 @@ import { ProductArt } from '../../shared/ui/ProductArt'
 import { ThemeToggle } from '../../shared/theme/ThemeToggle'
 import { useDocumentTitle } from '../useDocumentTitle'
 
-/** Public area: awning, header with the brand, and the page across the screen. */
+/**
+ * Public area: header with the brand, then the awning and the page across the
+ * screen. The awning hangs over the page, as the roof of the stall.
+ */
 export function PublicLayout() {
   useDocumentTitle()
   return (
     <div className="public">
-      <div className="awning" aria-hidden="true" />
       <header className="public__header">
         <Link to="/" className="brand">
           <ProductArt name="cabaz" size={32} />
@@ -22,6 +24,7 @@ export function PublicLayout() {
           <ThemeToggle />
         </nav>
       </header>
+      <div className="awning" aria-hidden="true" />
       <main className="public__main">
         <Outlet />
       </main>
