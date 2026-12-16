@@ -28,7 +28,7 @@ O QA manual da v1 deixou 13 pontos. Os mais pesados são de interação: página
 |---|---|---|
 | Estrutura da zona da equipa | tabela larga; lista com detalhe ao lado; menu no topo | **Lista com detalhe ao lado** |
 | Estilo | A mercado colorido; B banca da feira; C estação do ano | **B, banca da feira** |
-| Botão do tema | item na barra lateral; botão no cabeçalho | **Botão redondo no canto superior direito**, no mesmo sítio em todas as páginas |
+| Botão do tema | item na barra lateral; botão no cabeçalho | **Botão redondo no canto superior direito** de todas as páginas, no mesmo sítio dentro de cada zona |
 
 ## Estrutura da zona da equipa
 
@@ -108,7 +108,7 @@ Continuam a ser dois pedidos à API. O ecrã guarda primeiro o produto e depois 
 - **Cores:** papel, terra e tomate, com os valores do protótipo (`prototipo/app.css`) como ponto de partida. Continua tudo em tokens. Os nomes passam a dizer o papel e não a cor (`--color-green` passa a `--color-action`).
 - **Vermelho com cuidado:** o tomate é a ação principal. Eliminar nunca é um botão cheio: é contornado e com ícone de lixo. Os erros têm sempre texto.
 - **Tipos de letra:** Baloo 2 nos títulos e preços, Plus Jakarta Sans no resto, ambos servidos pelo próprio site.
-- **Toldo** às riscas no topo das páginas, decorativo.
+- **Toldo** às riscas, decorativo: no topo das páginas da equipa e, na zona do cliente, por baixo do cabeçalho, encostado à banca com os produtos em destaque. Entre o toldo e a banca não há espaço, e o fundo da banca vê-se nos recortes do toldo.
 - **Produtos sem fotografia:** mostram uma ilustração escolhida pelo nome do produto (por exemplo, "Tomate") e, se não houver, o cesto genérico. É só no frontend: nada muda na base de dados.
 - **Movimento:** nenhum essencial; respeita `prefers-reduced-motion`.
 
