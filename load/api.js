@@ -20,7 +20,7 @@ import http from 'k6/http'
 
 const API = (__ENV.API_URL || 'https://farmmarket-api-staging.onrender.com') + '/api/v1'
 
-if (API.includes('farmmarket-api.onrender.com')) {
+if (API.includes('farmmarket-app-api.onrender.com')) {
   throw new Error('The load test never runs against production.')
 }
 

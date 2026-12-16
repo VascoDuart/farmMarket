@@ -17,10 +17,10 @@ const fallbackRule = config.rewrites.find((r) => r.destination === '/index.html'
 describe('vercel.json (ADR-0007 e controlos de segurança)', () => {
   it('só no domínio de produção /api vai para a API de produção', () => {
     const prod = config.rewrites[0]
-    expect(prod?.has).toEqual([{ type: 'host', value: 'farmmarket.vercel.app' }])
-    expect(prod?.destination).toBe('https://farmmarket-api.onrender.com/api/:path*')
+    expect(prod?.has).toEqual([{ type: 'host', value: 'farmmarket-app.vercel.app' }])
+    expect(prod?.destination).toBe('https://farmmarket-app-api.onrender.com/api/:path*')
     // Nenhuma outra regra pode levar à produção.
-    const toProd = config.rewrites.filter((r) => r.destination.startsWith('https://farmmarket-api.onrender.com'))
+    const toProd = config.rewrites.filter((r) => r.destination.startsWith('https://farmmarket-app-api.onrender.com'))
     expect(toProd).toHaveLength(1)
   })
 

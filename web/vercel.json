@@ -3,8 +3,8 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "has": [{ "type": "host", "value": "farmmarket.vercel.app" }],
-      "destination": "https://farmmarket-api.onrender.com/api/:path*"
+      "has": [{ "type": "host", "value": "farmmarket-app.vercel.app" }],
+      "destination": "https://farmmarket-app-api.onrender.com/api/:path*"
     },
     {
       "source": "/api/:path*",

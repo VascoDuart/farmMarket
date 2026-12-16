@@ -52,6 +52,6 @@ jobs:
           persist-credentials: false
       - name: Clear the audit IPs older than 90 days
         env:
-          API_URL: https://farmmarket-api.onrender.com
+          API_URL: https://farmmarket-app-api.onrender.com
           JOBS_TOKEN: ${{ secrets.PROD_JOBS_TOKEN }}
         run: bash scripts/audit-ip-cleanup.sh
