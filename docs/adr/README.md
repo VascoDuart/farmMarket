@@ -18,8 +18,9 @@ Para um novo ADR, copia [`template.md`](template.md) e usa o número seguinte.
 | [0010](0010-stock-por-lotes-fefo.md) | Stock por lotes com saída FEFO | Aceite |
 | [0011](0011-venda-nao-e-documento-fiscal.md) | A venda ao balcão não é documento fiscal | Aceite |
 | [0012](0012-estrategia-de-branches.md) | `main` + `dev` com branches curtos | Aceite |
-| [0013](0013-design-system-horta-fresca.md) | Design system "Horta Fresca" com modo claro e escuro | Aceite |
+| [0013](0013-design-system-horta-fresca.md) | Design system "Horta Fresca" com modo claro e escuro | Substituído pelo [0018](0018-redesign-banca-da-feira.md) na direção visual |
 | [0014](0014-imagens-dos-produtos-no-postgresql.md) | Imagens dos produtos no PostgreSQL, servidas pela CDN | Aceite |
 | [0015](0015-alertas-diarios-por-agendamento-externo.md) | Alertas diários disparados pelo GitHub Actions | Aceite |
 | [0016](0016-sem-api-gateway-dedicado.md) | Sem API Gateway dedicado: a borda é o rewrite da Vercel e a segurança fica na API | Aceite |
 | [0017](0017-auditoria-na-transacao-de-cada-alteracao.md) | Auditoria gravada na transação de cada alteração, com os IPs limpos por uma função estreita | Aceite |
+| [0018](0018-redesign-banca-da-feira.md) | Redesign "Banca da feira", com lista e detalhe | Aceite |
