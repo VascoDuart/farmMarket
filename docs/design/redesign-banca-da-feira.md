@@ -51,6 +51,7 @@ O QA manual da v1 deixou 13 pontos. Os mais pesados são de interação: página
 | Produtos | Um só formulário, com a imagem incluída e "Guardar produto" no fundo |
 | Categorias | Página própria; o detalhe mostra os produtos da categoria |
 | Relatórios | Períodos rápidos (hoje, 7, 30 e 60 dias) além das datas livres que já existem; gráfico, pagamentos e mais vendidos no mesmo ecrã; valor médio por venda. A tabela acessível e os dois CSV mantêm-se |
+| Relatórios, separador Equipa | Quem vendeu mais, por ordem, com funcionários e gestores. Ao escolher uma pessoa: total, número de vendas, valor médio, parte do total, gráfico ao longo do tempo, o que mais vendeu e o histórico das vendas, cada uma com as suas linhas |
 | Utilizadores | Papel e estado no detalhe; palavra-passe com "mostrar" e repetição |
 | Auditoria | Filtros numa linha; o IP e os pormenores só no detalhe. Os filtros de datas e o "Carregar mais" mantêm-se |
 | Início (cliente) | `/`: banca com seis produtos da época, entrada por tipo e mais produtos |
@@ -88,6 +89,16 @@ Campo novo e opcional, até 300 caracteres, mostrado no catálogo.
 
 Cada eliminação fica na auditoria, na mesma transação (ADR-0017). "Com histórico" decide-se na base de dados, pelas referências que existem, e não por uma contagem feita antes.
 
+### Vendas por pessoa
+
+- Só o gestor vê. Um funcionário não vê os números dos colegas nem os seus.
+- Conta quem registou a venda. As anuladas ficam fora dos totais, mas aparecem no histórico, marcadas e com o motivo.
+- O período é o mesmo do relatório da loja, e a soma das pessoas é igual ao total da loja.
+- Quem já não tem conta continua a aparecer nos períodos em que vendeu, pelo nome.
+- O histórico vem em páginas ("Mostrar mais"). O CSV das vendas por pessoa respeita o período.
+- A página Vendas passa a mostrar quem registou cada venda.
+- Hoje a API guarda quem vendeu, mas não o devolve: o relatório, a lista de vendas e o contrato mudam.
+
 ### Guardar produto e imagem
 
 Continuam a ser dois pedidos à API. O ecrã guarda primeiro o produto e depois a imagem. Se a imagem falhar, o produto fica guardado, o formulário continua aberto e a mensagem diz que falta a imagem; "Guardar" repete só o que falta.
@@ -110,7 +121,8 @@ Um issue de cada vez, cada um com o seu PR e o staging verde antes do seguinte.
 3. **Produtos, categorias e utilizadores.**
 4. **Venda.**
 5. **Painel, stock, vendas, relatórios e auditoria.**
-6. **Zona do cliente e entrada.**
+6. **Relatório da equipa:** vendas por pessoa, na API e no ecrã (pedido depois do QA).
+7. **Zona do cliente e entrada.**
 
 Depois: QA manual curto e release v1.0.0 (#19).
 
@@ -121,9 +133,9 @@ Depois: QA manual curto e release v1.0.0 (#19).
 | 1 eliminar funcionários; 2 e-mail como palavra-passe; 6 eliminar produtos; 7 IVA a 0 % | 2 (regra) e 3 (ecrã) |
 | 3 repetir a palavra-passe; 4 ícone de lixo nas categorias; 8 guardar no fundo | 3 |
 | 5 menu Produtos; 12 terminar sessão à vista | 1 |
-| 9 ver a palavra-passe | 1 (componente), 3 e 6 (uso) |
+| 9 ver a palavra-passe | 1 (componente), 3 e 7 (uso) |
 | 10 venda com todos os produtos; 11 repensar a venda | 4 |
-| 11 catálogo do cliente | 6 |
+| 11 catálogo do cliente | 7 |
 | 13 aspeto e espaço vazio | todos |
 
 ## Testes
