@@ -2,7 +2,7 @@
 #
 #   docker build -t farmmarket-api api/
 
-FROM golang:1.26.11-alpine AS build
+FROM golang:1.26.12-alpine AS build
 WORKDIR /src
 
 # Dependências primeiro: ficam em cache enquanto go.mod/go.sum não mudarem.
