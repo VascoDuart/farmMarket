@@ -3,8 +3,7 @@ import { fileURLToPath } from 'node:url'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
 
-import { login } from './accounts'
-import { productRow } from './products'
+import { ensureCategory, productRow } from './products'
 import { ensureInStock } from './stock'
 
 /**
@@ -22,14 +21,7 @@ const photo = fileURLToPath(new URL('./fixtures/laranja.jpg', import.meta.url))
 
 /** Garante que existe um produto público de teste, com imagem. */
 async function ensurePublicProduct(page: Page, name: string) {
-  await login(page, 'gestor', '/app/produtos')
-  await expect(page.getByRole('heading', { name: 'Categorias' })).toBeVisible()
-
-  if ((await page.locator('.categories__name', { hasText: name }).count()) === 0) {
-    await page.getByLabel('Nova categoria').fill(name)
-    await page.getByRole('button', { name: 'Adicionar' }).click()
-    await expect(page.locator('.categories__name', { hasText: name })).toBeVisible()
-  }
+  await ensureCategory(page, name)
 
   // Espera pela lista (ou pela mensagem de lista vazia) antes de decidir.
   const list = page.getByRole('list', { name: 'Produtos' })

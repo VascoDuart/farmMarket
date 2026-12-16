@@ -1,10 +1,9 @@
 /* Sales reports (UC-08): the range, the totals and one card per chart.
-   Charts are a single series in the system green; text keeps the text tokens. */
+   Charts are a single series in the action colour; text keeps the text tokens. */
 .reports {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  max-width: 56rem;
 }
 
 .reports__card {
@@ -57,6 +56,7 @@
 }
 
 .reports__tile dd {
+  font-family: var(--font-head);
   margin: 0;
   font-size: var(--text-xl);
   font-weight: 800;
@@ -95,7 +95,7 @@
 }
 
 .chart__slot--active {
-  background: var(--color-folha);
+  background: var(--color-highlight);
 }
 
 .chart__bar {
@@ -103,7 +103,7 @@
   max-width: 24px;
   min-height: 2px;
   border-radius: 4px 4px 0 0;
-  background: var(--color-green);
+  background: var(--color-chart);
 }
 
 .chart__axis {
@@ -122,7 +122,7 @@
 .reports__details summary {
   min-height: var(--touch);
   align-content: center;
-  color: var(--color-green-text);
+  color: var(--color-action-text);
   font-weight: 600;
   cursor: pointer;
 }
@@ -185,5 +185,5 @@
   display: block;
   height: 100%;
   border-radius: 0 4px 4px 0;
-  background: var(--color-green);
+  background: var(--color-chart);
 }

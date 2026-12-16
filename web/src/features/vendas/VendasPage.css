@@ -1,9 +1,5 @@
 /* Sales of a day (UC-07): one card per sale, the void form opens inside it.
    Every target is at least 44 px. */
-.vendas {
-  max-width: 48rem;
-}
-
 .vendas__card {
   display: flex;
   flex-direction: column;
@@ -58,6 +54,7 @@
 }
 
 .vendas__total {
+  font-family: var(--font-head);
   margin-left: auto;
 }
 

@@ -44,16 +44,17 @@ describe('rotas do backoffice', () => {
     ['/app/venda', 'Venda'],
     ['/app/vendas', 'Vendas'],
     ['/app/stock', 'Stock'],
-    ['/app/produtos', 'Produtos'],
+    ['/app/produtos', 'Produtos', 'Lista'],
+    ['/app/categorias', 'Categorias', 'Categorias'],
     ['/app/relatorios', 'Relatórios'],
     ['/app/utilizadores', 'Utilizadores'],
     ['/app/auditoria', 'Auditoria'],
-  ])('%s tem o título "%s" e o link ativo no menu (gestor)', async (path, title) => {
+  ])('%s tem o título "%s" e o link ativo no menu (gestor)', async (path, title, link = title) => {
     server.use(signedInAs('gestor'))
     renderAt(path)
     expect(await screen.findByRole('heading', { name: title })).toBeInTheDocument()
     const nav = screen.getByRole('navigation', { name: 'Backoffice' })
-    expect(nav.querySelector('[aria-current="page"]')).toHaveTextContent(title)
+    expect(nav.querySelector('[aria-current="page"]')).toHaveTextContent(link)
     await waitFor(() => expect(document.title).toBe(`${title} · Farm Market`))
   })
 
@@ -83,6 +84,20 @@ describe('rotas do backoffice', () => {
     await userEvent.setup().click(await screen.findByRole('button', { name: 'Terminar sessão' }))
     expect(await screen.findByRole('heading', { name: 'Entrar no backoffice' })).toBeInTheDocument()
     expect(router.state.location.pathname).toBe('/entrar')
+  })
+
+  it('"Produtos" abre e fecha, com a lista e as categorias lá dentro', async () => {
+    server.use(signedInAs('gestor'))
+    const router = renderAt('/app/painel')
+    const user = userEvent.setup()
+    const group = await screen.findByRole('button', { name: 'Produtos' })
+    expect(group).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByRole('link', { name: 'Categorias' })).not.toBeInTheDocument()
+
+    await user.click(group)
+    await user.click(screen.getByRole('link', { name: 'Categorias' }))
+    expect(await screen.findByRole('heading', { name: 'Categorias', level: 1 })).toBeInTheDocument()
+    expect(router.state.location.pathname).toBe('/app/categorias')
   })
 
   it('o menu tem as oito páginas, com os papéis certos', () => {

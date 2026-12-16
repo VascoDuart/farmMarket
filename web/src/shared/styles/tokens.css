@@ -1,58 +1,76 @@
 /*
- * Design system "Horta Fresca" (ADR-0013). Todos os componentes usam só
- * estes tokens; o modo escuro redefine-os e nada mais muda.
+ * Design system "Banca da feira" (ADR-0018). Components use only these tokens,
+ * named by role; dark mode redefines them and nothing else changes.
  *
- * Ordem de prioridade do tema:
- *   1. escolha manual: <html data-theme="light|dark">
- *   2. tema do sistema: prefers-color-scheme
+ * Theme priority:
+ *   1. manual choice: <html data-theme="light|dark">
+ *   2. system theme: prefers-color-scheme
  */
 :root {
-  /* Superfícies */
-  --color-page: #f6f8f4;
-  --color-surface: #ffffff;
-  --color-image: #f1f4ef;
-  --color-line: #dde5dc;
+  /* Surfaces */
+  --color-page: #fff6e4;
+  --color-surface: #fffdf8;
+  --color-image: #f4e3c3;
+  --color-highlight: #f4e3c3;
+  --color-line: #e8d5b5;
+  --color-field-line: #8a6f58;
 
-  /* Texto */
-  --color-text: #17251b;
-  --color-muted: #4e5e53;
+  /* Text */
+  --color-text: #38220f;
+  --color-muted: #6b523f;
 
-  /* Verde: ações, seleção, navegação */
-  --color-green: #2f7d32;
-  --color-on-green: #ffffff;
-  --color-green-text: #1f5e23;
-  --color-folha: #e3f1e1;
+  /* Main action (tomato), links and focus */
+  --color-action: #b5371f;
+  --color-on-action: #ffffff;
+  --color-action-text: #9c2c17;
+  --color-focus: #1c6fb8;
+  --color-chart: #b5371f;
 
-  /* Barra lateral e cabeçalho */
-  --color-side: #2f7d32;
-  --color-side-text: #ffffff; /* 5,1:1 sobre o verde; #e3f1e1 dava 4,37:1 e falhava o WCAG AA */
-  --color-side-line: #4e9652;
-  --color-side-active: #ffffff;
-  --color-side-active-text: #1f5e23;
+  /* Selection (chips) */
+  --color-selected: #532a17;
+  --color-on-selected: #fff6e4;
 
-  /* Dica da época */
-  --color-tip: #fdf0df;
-  --color-tip-text: #6b3405;
+  /* Sidebar and public header */
+  --color-side: #532a17;
+  --color-side-hover: #6d3b22;
+  --color-side-text: #fff6e4;
+  --color-side-line: #8a5a3e;
+  --color-side-active: #fff6e4;
+  --color-side-active-text: #532a17;
 
-  /* Estados de stock (cor e texto, nunca só cor) */
-  --color-ok: #e3f1e1;
-  --color-ok-text: #1f5e23;
-  --color-warn: #fdf0df;
-  --color-warn-text: #8a4106;
-  --color-bad: #fbe4e2;
-  --color-bad-text: #9b1c14;
+  /* Awning stripes (decorative) */
+  --color-stripe: #b5371f;
+  --color-stripe-alt: #f2d9a8;
 
-  /* Tipografia */
+  /* Season tip */
+  --color-tip: #fde5ad;
+  --color-tip-text: #4d3000;
+
+  /* Stock states (colour and text, never colour alone) */
+  --color-ok: #dfecca;
+  --color-ok-text: #2f5216;
+  --color-warn: #fde5ad;
+  --color-warn-text: #674100;
+  --color-bad: #fbd8ce;
+  --color-bad-text: #87200d;
+
+  /* Notice with undo */
+  --color-toast: #24120a;
+  --color-toast-text: #fff6e4;
+  --color-toast-action: #ffc46b;
+
+  /* Type */
   --font-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-head: 'Baloo 2 Variable', 'Trebuchet MS', sans-serif;
   --text-xs: 0.75rem;
-  --text-sm: 0.8125rem;
-  --text-md: 0.9375rem;
-  --text-lg: 1.0625rem;
-  --text-xl: 1.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.875rem;
   --text-2xl: 2.75rem;
 
-  /* Forma e espaço */
-  --radius-sm: 0.5rem;
+  /* Shape and space */
+  --radius-sm: 0.625rem;
   --radius-md: 0.75rem;
   --radius-lg: 0.875rem;
   --radius-pill: 999px;
@@ -63,65 +81,87 @@
   --space-5: 1.25rem;
   --space-6: 1.5rem;
   --touch: 44px;
-  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--color-green) 45%, transparent);
+  --focus-ring: 0 0 0 3px var(--color-focus);
 
   color-scheme: light;
 }
 
-/* Tema do sistema, quando não há escolha manual. */
+/* System theme, when there is no manual choice. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --color-page: #0f1511;
-    --color-surface: #171e19;
-    --color-image: #1e2620;
-    --color-line: #2a342d;
-    --color-text: #e8eee9;
-    --color-muted: #a3b0a6;
-    --color-green: #2f7d32;
-    --color-on-green: #ffffff;
-    --color-green-text: #a7ddaa;
-    --color-folha: #1c3121;
-    --color-side: #1e5225;
-    --color-side-text: #cfe6d0;
-    --color-side-line: #3a6e40;
-    --color-side-active: #e3f1e1;
-    --color-side-active-text: #1f5e23;
-    --color-tip: #33260f;
-    --color-tip-text: #f5c886;
-    --color-ok: #1c3121;
-    --color-ok-text: #a7ddaa;
-    --color-warn: #3d2c14;
-    --color-warn-text: #f5c27a;
-    --color-bad: #3f1e1b;
-    --color-bad-text: #f4a7a0;
+    --color-page: #1c120c;
+    --color-surface: #291b13;
+    --color-image: #38261a;
+    --color-highlight: #38261a;
+    --color-line: #4a3324;
+    --color-field-line: #8f735b;
+    --color-text: #f7ead6;
+    --color-muted: #cbb39b;
+    --color-action: #c2452b;
+    --color-on-action: #ffffff;
+    --color-action-text: #ffa48c;
+    --color-focus: #8cc7ff;
+    --color-chart: #d65438;
+    --color-selected: #f7ead6;
+    --color-on-selected: #38220f;
+    --color-side: #341a0e;
+    --color-side-hover: #4c2817;
+    --color-side-text: #fff6e4;
+    --color-side-line: #8a5a3e;
+    --color-side-active: #fff6e4;
+    --color-side-active-text: #532a17;
+    --color-stripe: #b5371f;
+    --color-stripe-alt: #fff6e4;
+    --color-tip: #453008;
+    --color-tip-text: #ffd27a;
+    --color-ok: #26381a;
+    --color-ok-text: #bfe09a;
+    --color-warn: #453008;
+    --color-warn-text: #ffd27a;
+    --color-bad: #4f1f13;
+    --color-bad-text: #ffb5a1;
+    --color-toast: #24120a;
+    --color-toast-text: #fff6e4;
+    --color-toast-action: #ffc46b;
     color-scheme: dark;
   }
 }
 
-/* Escolha manual do modo escuro. */
+/* Manual choice of dark mode. */
 :root[data-theme='dark'] {
-  --color-page: #0f1511;
-  --color-surface: #171e19;
-  --color-image: #1e2620;
-  --color-line: #2a342d;
-  --color-text: #e8eee9;
-  --color-muted: #a3b0a6;
-  --color-green: #2f7d32;
-  --color-on-green: #ffffff;
-  --color-green-text: #a7ddaa;
-  --color-folha: #1c3121;
-  --color-side: #1e5225;
-  --color-side-text: #cfe6d0;
-  --color-side-line: #3a6e40;
-  --color-side-active: #e3f1e1;
-  --color-side-active-text: #1f5e23;
-  --color-tip: #33260f;
-  --color-tip-text: #f5c886;
-  --color-ok: #1c3121;
-  --color-ok-text: #a7ddaa;
-  --color-warn: #3d2c14;
-  --color-warn-text: #f5c27a;
-  --color-bad: #3f1e1b;
-  --color-bad-text: #f4a7a0;
+  --color-page: #1c120c;
+  --color-surface: #291b13;
+  --color-image: #38261a;
+  --color-highlight: #38261a;
+  --color-line: #4a3324;
+  --color-field-line: #8f735b;
+  --color-text: #f7ead6;
+  --color-muted: #cbb39b;
+  --color-action: #c2452b;
+  --color-on-action: #ffffff;
+  --color-action-text: #ffa48c;
+  --color-focus: #8cc7ff;
+  --color-chart: #d65438;
+  --color-selected: #f7ead6;
+  --color-on-selected: #38220f;
+  --color-side: #341a0e;
+  --color-side-hover: #4c2817;
+  --color-side-text: #fff6e4;
+  --color-side-line: #8a5a3e;
+  --color-side-active: #fff6e4;
+  --color-side-active-text: #532a17;
+  --color-stripe: #b5371f;
+  --color-stripe-alt: #fff6e4;
+  --color-tip: #453008;
+  --color-tip-text: #ffd27a;
+  --color-ok: #26381a;
+  --color-ok-text: #bfe09a;
+  --color-warn: #453008;
+  --color-warn-text: #ffd27a;
+  --color-bad: #4f1f13;
+  --color-bad-text: #ffb5a1;
+  --color-toast: #24120a;
+  --color-toast-text: #fff6e4;
+  --color-toast-action: #ffc46b;
   color-scheme: dark;
 }

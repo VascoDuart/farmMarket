@@ -1,15 +1,13 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
+import { Link } from 'react-router'
 
 import {
-  createCategory,
   createProduct,
-  deleteCategory,
   deleteProductImage,
   getListCategoriesQueryKey,
   getListProductsQueryKey,
   putProductImage,
-  renameCategory,
   updateProduct,
   useListCategories,
   useListProducts,
@@ -19,14 +17,13 @@ import { ApiError, errorMessage } from '../../api/http'
 import { productImageUrl } from '../../api/productImage'
 import { formatSeason, formatUnitPrice } from '../../shared/lib/format'
 import { Alert, Button, Pill } from '../../shared/ui/ui'
-import { CategoriesPanel } from './CategoriesPanel'
 import { ProductForm } from './ProductForm'
 import { ProductImageEditor } from './ProductImageEditor'
 import './ProdutosPage.css'
 
 type Editing = { mode: 'create' } | { mode: 'edit'; id: string } | null
 
-/** Catálogo do backoffice: categorias e produtos (UC-03). */
+/** Catálogo do backoffice: os produtos (UC-03). As categorias têm página própria. */
 export default function ProdutosPage() {
   const queryClient = useQueryClient()
   const categories = useListCategories()
@@ -56,24 +53,6 @@ export default function ProdutosPage() {
       {categories.isError && <Alert>{errorMessage(categories.error)}</Alert>}
       {products.isError && <Alert>{errorMessage(products.error)}</Alert>}
 
-      {categoryList && (
-        <CategoriesPanel
-          categories={categoryList}
-          onCreate={async (name) => {
-            await createCategory({ name })
-            await refresh()
-          }}
-          onRename={async (id, name) => {
-            await renameCategory(id, { name })
-            await refresh()
-          }}
-          onDelete={async (id) => {
-            await deleteCategory(id)
-            await refresh()
-          }}
-        />
-      )}
-
       <section className="produtos__products" aria-labelledby="produtos-titulo">
         <div className="produtos__toolbar">
           <h2 id="produtos-titulo" className="section-title">
@@ -91,7 +70,10 @@ export default function ProdutosPage() {
           )}
         </div>
         {categoryList?.length === 0 && (
-          <p>Cria primeiro uma categoria (por exemplo, Fruta) para poderes criar produtos.</p>
+          <p>
+            Cria primeiro uma categoria (por exemplo, Fruta) para poderes criar produtos, na página{' '}
+            <Link to="/app/categorias">Categorias</Link>.
+          </p>
         )}
 
         {editing?.mode === 'create' && categoryList && (

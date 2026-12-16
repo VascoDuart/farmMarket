@@ -1,4 +1,4 @@
-/* Base global e layouts (design system "Horta Fresca", ADR-0013). */
+/* Global base and layouts (design system "Banca da feira", ADR-0018). */
 
 *,
 *::before,
@@ -10,190 +10,345 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   font-size: var(--text-md);
-  line-height: 1.5;
+  line-height: 1.45;
   background: var(--color-page);
   color: var(--color-text);
 }
 
 a {
-  color: var(--color-green-text);
+  color: var(--color-action-text);
 }
 
 h1,
 h2,
 h3 {
-  line-height: 1.2;
+  font-family: var(--font-head);
+  font-weight: 700;
+  line-height: 1.15;
   text-wrap: balance;
 }
 
 .page-title {
   margin: 0 0 var(--space-4);
   font-size: var(--text-xl);
-  font-weight: 800;
-  letter-spacing: -0.01em;
 }
 
-/* Marca */
+/* Striped awning with a scalloped edge, decorative. */
+.awning {
+  flex: none;
+  height: 24px;
+  background: repeating-linear-gradient(90deg, var(--color-stripe) 0 24px, var(--color-stripe-alt) 24px 48px);
+  mask:
+    radial-gradient(circle at 12px calc(100% - 12px), #000 11.6px, #0000 12px) 0 0 / 24px 100% repeat-x,
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 12px) no-repeat;
+}
+
+/* Brand */
 .brand {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font-weight: 800;
-  font-size: var(--text-md);
+  color: var(--color-side-text);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  line-height: 1;
   text-decoration: none;
 }
 
-.brand--on-green {
-  color: #ffffff;
-}
-
-.brand__mark {
-  width: 22px;
-  height: 22px;
-  border-radius: 6px 14px;
-  background: #ffffff;
-}
-
-/* --- Backoffice ------------------------------------------------------- */
+/* --- Staff area ------------------------------------------------------- */
 
 .backoffice {
-  min-height: 100svh;
+  min-height: 100dvh;
   display: flex;
-  flex-wrap: wrap;
+  align-items: flex-start;
 }
 
+/* Fixed: it is as tall as the screen and stays there while the page scrolls. */
 .sidebar {
-  flex: 1 1 11rem;
-  max-width: 100%;
-  background: var(--color-side);
-  padding: var(--space-5) var(--space-3);
+  position: sticky;
+  top: 0;
+  flex: none;
+  width: 13.5rem;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-3) var(--space-3);
+  background: var(--color-side);
+  color: var(--color-side-text);
 }
 
-.sidebar .brand {
-  padding: 0 var(--space-2);
+.sidebar > .brand {
+  padding: 0 var(--space-2) var(--space-3);
 }
 
-.sidebar__list {
+.sidebar__list,
+.sidebar__sub {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: 2px;
 }
 
+.sidebar__list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.sidebar__sub[hidden] {
+  display: none;
+}
+
+/* Positioned, so that the visually hidden name stays inside its own link. */
 .sidebar__link {
+  position: relative;
+  width: 100%;
+  min-height: var(--touch);
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  min-height: var(--touch);
   padding: 0 var(--space-3);
+  border: 0;
   border-radius: var(--radius-sm);
+  background: transparent;
   color: var(--color-side-text);
-  font-weight: 600;
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
   text-decoration: none;
+  cursor: pointer;
 }
 
-.sidebar__link:hover {
-  background: color-mix(in srgb, #ffffff 12%, transparent);
-  color: #ffffff;
+.sidebar__link:hover,
+/* The group is closed but the current page is inside it. */
+.sidebar__link--within {
+  background: var(--color-side-hover);
 }
 
 .sidebar__link[aria-current='page'] {
   background: var(--color-side-active);
   color: var(--color-side-active-text);
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .sidebar__link:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 2px;
+  outline: 2px solid var(--color-side-text);
+  outline-offset: -4px;
+}
+
+.sidebar__link[aria-current='page']:focus-visible {
+  outline-color: var(--color-side-active-text);
+}
+
+.sidebar__link svg {
+  flex: none;
+}
+
+.sidebar__chevron {
+  margin-left: auto;
+}
+
+.sidebar__link[aria-expanded='true'] .sidebar__chevron {
+  transform: rotate(180deg);
+}
+
+.sidebar__sub .sidebar__link {
+  padding-left: 2.6rem;
+}
+
+.sidebar__sub .sidebar__link svg {
+  display: none;
 }
 
 .sidebar__footer {
-  margin-top: auto;
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--color-side-line);
+  flex: none;
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-1);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-side-line);
 }
 
 .sidebar__user {
   margin: 0;
   display: flex;
   flex-direction: column;
-  color: var(--color-side-text);
-  font-size: var(--text-sm);
+  padding: 0 var(--space-3);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 
 .sidebar__user-name {
-  font-weight: 800;
-}
-
-.sidebar__signout {
-  min-height: var(--touch);
-  padding: 0 var(--space-3);
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: #ffffff;
-  font: inherit;
-  font-size: var(--text-sm);
   font-weight: 700;
-  text-align: left;
-  text-decoration: underline;
-  cursor: pointer;
 }
 
-.sidebar__signout:hover {
-  background: color-mix(in srgb, #ffffff 12%, transparent);
-}
-
-.sidebar__signout:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 2px;
+.sidebar__user-role {
+  font-size: var(--text-sm);
 }
 
 .session-check {
-  min-height: 100svh;
+  min-height: 100dvh;
   display: grid;
   place-items: center;
   color: var(--color-muted);
 }
 
 .backoffice__main {
-  flex: 999 1 32rem;
+  flex: 1;
   min-width: 0;
-  padding: var(--space-6);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
 }
 
-/* Em ecrãs estreitos a barra fica em cima, com os links numa linha que quebra. */
-@media (max-width: 47.99rem) {
-  .sidebar__list {
+/* Title on the left and the theme switch at the top right, as on every page. */
+.backoffice__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-6);
+}
+
+.backoffice__top .page-title {
+  margin: 0;
+}
+
+.backoffice__top .theme-toggle {
+  margin-left: auto;
+}
+
+.backoffice__body {
+  padding: 0 var(--space-6) var(--space-6);
+}
+
+/* Narrow screens: icons only. The names stay for screen readers. */
+@media (max-width: 64.99rem) {
+  .sidebar {
+    width: 4.125rem;
+    padding-inline: var(--space-2);
+  }
+
+  .sidebar__label,
+  .sidebar__user,
+  .sidebar .brand__name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .sidebar > .brand {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  /* Still readable text: a flex column 1px wide would give the lines no width. */
+  .sidebar__user {
+    display: block;
+  }
+
+  .sidebar__chevron {
+    display: none;
+  }
+
+  .sidebar__link,
+  .sidebar__sub .sidebar__link {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .sidebar__sub .sidebar__link svg {
+    display: block;
+  }
+
+  .sidebar__sub {
+    background: var(--color-side-hover);
+    border-radius: var(--radius-sm);
+  }
+}
+
+/* Phones: the bar moves to the top, with the menu in one scrolling line. */
+@media (max-width: 43.74rem) {
+  .backoffice {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sidebar {
+    z-index: 5;
+    width: auto;
+    height: auto;
     flex-direction: row;
-    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+    padding: var(--space-1) var(--space-2);
+  }
+
+  .sidebar > .brand {
+    display: none;
+  }
+
+  .sidebar__list,
+  .sidebar__sub {
+    flex-direction: row;
+  }
+
+  .sidebar__list {
+    overflow: auto hidden;
+    scrollbar-width: none;
+  }
+
+  .sidebar__list > li,
+  .sidebar__sub > li {
+    flex: none;
+  }
+
+  .sidebar__list > li {
+    display: flex;
+    gap: 2px;
+  }
+
+  .sidebar__link,
+  .sidebar__sub .sidebar__link {
+    width: var(--touch);
   }
 
   .sidebar__footer {
-    margin-top: 0;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
+    padding: 0 0 0 var(--space-1);
+    border-top: 0;
+    border-left: 1px solid var(--color-side-line);
   }
 
   .backoffice__main {
-    padding: var(--space-4);
+    min-height: 0;
+  }
+
+  .backoffice__main > .awning {
+    display: none;
+  }
+
+  .backoffice__top {
+    padding: var(--space-3);
+  }
+
+  .backoffice__body {
+    padding: 0 var(--space-3) var(--space-4);
   }
 }
 
-/* --- Área pública ----------------------------------------------------- */
+/* --- Public area ------------------------------------------------------ */
 
 .public {
-  min-height: 100svh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -203,7 +358,7 @@ h3 {
   justify-content: space-between;
   align-items: center;
   gap: var(--space-4);
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-3) var(--space-6);
   background: var(--color-side);
 }
 
@@ -217,21 +372,32 @@ h3 {
   display: inline-flex;
   align-items: center;
   min-height: var(--touch);
-  padding: 0 var(--space-2);
-  color: #ffffff;
-  font-weight: 700;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  color: var(--color-side-text);
+  font-weight: 600;
+}
+
+.public__header a:focus-visible {
+  outline: 2px solid var(--color-side-text);
+  outline-offset: 2px;
 }
 
 .public__main {
   flex: 1;
   width: 100%;
-  max-width: 48rem;
-  margin: 0 auto;
-  padding: var(--space-5) var(--space-4);
+  padding: var(--space-5) clamp(1rem, 3.5vw, 3rem);
 }
 
 .public__footer {
   padding: var(--space-5);
   text-align: center;
-  color: var(--color-muted);
+  background: var(--color-side);
+  color: var(--color-side-text);
+}
+
+@media (max-width: 43.74rem) {
+  .public__header {
+    padding: var(--space-3);
+  }
 }
