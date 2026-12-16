@@ -1,6 +1,6 @@
 # 0013. Design system "Horta Fresca" com modo claro e escuro
 
-- **Estado:** Aceite
+- **Estado:** Substituído pelo [ADR-0018](0018-redesign-banca-da-feira.md) na direção visual; as decisões técnicas mantêm-se
 - **Data:** 2026-11-19
 
 ## Contexto
