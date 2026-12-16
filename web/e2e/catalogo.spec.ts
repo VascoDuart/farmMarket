@@ -4,6 +4,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
 
 import { login } from './accounts'
+import { productRow } from './products'
 import { ensureInStock } from './stock'
 
 /**
@@ -33,7 +34,7 @@ async function ensurePublicProduct(page: Page, name: string) {
   // Espera pela lista (ou pela mensagem de lista vazia) antes de decidir.
   const list = page.getByRole('list', { name: 'Produtos' })
   await expect(list.or(page.getByText('Ainda não há produtos.'))).toBeVisible()
-  const row = list.getByRole('listitem').filter({ hasText: name })
+  const row = productRow(page, name)
   if ((await row.count()) === 0) {
     await page.getByRole('button', { name: 'Novo produto' }).click()
     await page.getByLabel('Nome', { exact: true }).fill(name)
